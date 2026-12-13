@@ -4,7 +4,7 @@ services:
     container_name: roborock-service
     platform: linux/amd64
     ports:
-      - "192.168.100.99:8088:8088"
+      - "8088:8088"
     volumes:
       - /volume1/docker/Roborock/data:/data
       - /volume1/docker/Roborock/credentials:/credentials:ro
