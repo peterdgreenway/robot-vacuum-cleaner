@@ -15,7 +15,7 @@
       "service_url": {
         "type": "string",
         "title": "Roborock service URL",
-        "default": "http://192.168.100.99:8088",
+        "default": "http://THE-MATRIX-AI:8088",
         "description": "LAN URL of the separate Roborock service container"
       },
       "night_start": {
