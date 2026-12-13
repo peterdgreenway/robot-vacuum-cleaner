@@ -4,7 +4,7 @@
 
 ## Architecture
 
-- **Roborock Service:** runs separately from FiestaBoard, normally at `http://192.168.100.99:8088`.
+- **Roborock Service:** runs separately from FiestaBoard, normally at `http://THE-MATRIX-AI:8088`.
 - **FiestaBoard plugin:** reads `/status` and synchronises the schedule through `/config`.
 - **Refresh Now:** available on the service dashboard at the service URL. The data-plugin interface does not document a native settings-page action button; the plugin includes a callable `refresh_now()` helper but does not claim to render a FiestaBoard button.
 
@@ -12,7 +12,7 @@
 
 1. Deploy and test the Roborock Service first.
 2. Install this repository through FiestaBoard's GitHub plugin installer.
-3. Set **Roborock service URL** to `http://192.168.100.99:8088`.
+3. Set **Roborock service URL** to `http://THE-MATRIX-AI:8088`.
 4. Set the time-of-day refresh schedule. Defaults are 03:00–04:00 every 15 minutes, 07:30–10:30 every 10 minutes and every 60 minutes at all other times.
 5. Save and confirm the plugin can read the service status.
 
