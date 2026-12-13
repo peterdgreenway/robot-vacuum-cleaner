@@ -115,7 +115,7 @@ class RobotVacuumPlugin(PluginBase):
         self._cache_ts = 0.0
 
     def _request(self, path: str, method: str = "GET", payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
-        base = str(self.config.get("service_url", "http://192.168.100.99:8088")).rstrip("/") + "/"
+        base = str(self.config.get("service_url", "http://THE-MATRIX-AI:8088")).rstrip("/") + "/"
         data = None if payload is None else json.dumps(payload).encode("utf-8")
         req = urllib.request.Request(
             urljoin(base, path.lstrip("/")), data=data, method=method,
