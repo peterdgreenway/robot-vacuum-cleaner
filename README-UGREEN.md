@@ -19,9 +19,9 @@ The image is published by GitHub Actions to GHCR for linux/amd64. The first pack
 
 Open:
 
-- Dashboard: http://192.168.100.99:8088/
-- Health: http://192.168.100.99:8088/health
-- Status: http://192.168.100.99:8088/status
+- Dashboard: http://THE-MATRIX-AI:8088/
+- Health: http://THE-MATRIX-AI:8088/health
+- Status: http://THE-MATRIX-AI:8088/status
 
 Keep port 8088 on your trusted LAN. Do not configure router port forwarding.
 
