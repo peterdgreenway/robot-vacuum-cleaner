@@ -4,9 +4,9 @@
 
 Deploy the separate Roborock Service container on the NAS first. Confirm these endpoints:
 
-- `http://192.168.100.99:8088/health` – health check
-- `http://192.168.100.99:8088/status` – current robot status
-- `http://192.168.100.99:8088/` – service dashboard and Refresh Now control
+- `http://THE-MATRIX-AI:8088/health` – health check
+- `http://THE-MATRIX-AI:8088/status` – current robot status
+- `http://THE-MATRIX-AI:8088/` – service dashboard and Refresh Now control
 
 Do not put Roborock credentials or UserData JSON into FiestaBoard. Credentials belong in the service container's protected credentials directory.
 
@@ -16,7 +16,7 @@ Use the FiestaBoard GitHub plugin installer with:
 
 `https://github.com/peterdgreenway/robot-vacuum-cleaner`
 
-Configure the plugin's service URL as `http://192.168.100.99:8088`.
+Configure the plugin's service URL as `http://THE-MATRIX-AI:8088`.
 
 ## Settings
 
@@ -29,7 +29,7 @@ Refreshes are aligned to each window's start (for example, 03:00, 03:15 and 03:3
 
 ## Refresh Now
 
-Open the service dashboard at `http://192.168.100.99:8088/` and use its Refresh Now control. FiestaBoard's documented data-plugin interface does not expose a native settings-page action button.
+Open the service dashboard at `http://THE-MATRIX-AI:8088/` and use its Refresh Now control. FiestaBoard's documented data-plugin interface does not expose a native settings-page action button.
 
 ## Security
 
