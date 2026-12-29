@@ -1,7 +1,7 @@
 {
   "id": "robot_vacuum_cleaner",
   "name": "Robot Vacuum (Roborock)",
-  "version": "2.3.1",
+  "version": "2.3.2",
   "description": "Saros 20 status with configurable time-of-day refresh intervals and usage tracking.",
   "author": "peterdgreenway",
   "repository": "https://github.com/peterdgreenway/robot-vacuum-cleaner",
@@ -120,7 +120,11 @@
       "total_cleaning_time_seconds",
       "total_cleaning_time_minutes",
       "total_cleaned_area_m2",
-      "total_cleaning_count"
+      "total_cleaning_count",
+      "total_cleaning_summary_hhmm",
+      "total_cleaning_summary_hm",
+      "plugin_version",
+      "release_date"
     ]
   },
   "max_lengths": {
