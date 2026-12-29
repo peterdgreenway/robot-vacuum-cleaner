@@ -32,6 +32,40 @@ def _fit(value: Any, width: int = 15) -> str:
     return _text(value, "").upper().strip()[:width]
 
 
+def _total_cleaning_summaries(data: Dict[str, Any]) -> Dict[str, str]:
+    """Format lifetime cleaning duration and area in two compact variants."""
+    unavailable = {
+        "total_cleaning_summary_hhmm": "NOT AVAILABLE",
+        "total_cleaning_summary_hm": "NOT AVAILABLE",
+    }
+    seconds_value = data.get("total_cleaning_time_seconds")
+    minutes_value = data.get("total_cleaning_time_minutes")
+    area_value = data.get("total_cleaned_area_m2")
+
+    try:
+        if seconds_value not in (None, "", "NOT AVAILABLE", "Unknown"):
+            total_minutes = int(float(seconds_value) // 60)
+        elif minutes_value not in (None, "", "NOT AVAILABLE", "Unknown"):
+            total_minutes = int(float(minutes_value))
+        else:
+            return unavailable
+
+        if area_value in (None, "", "NOT AVAILABLE", "Unknown"):
+            return unavailable
+        area = float(area_value)
+        if total_minutes < 0 or area < 0:
+            return unavailable
+
+        hours, minutes = divmod(total_minutes, 60)
+        area_text = f"{area:.0f}m2"
+        return {
+            "total_cleaning_summary_hhmm": f"{hours:02d}:{minutes:02d} {area_text}",
+            "total_cleaning_summary_hm": f"{hours}h{minutes:02d}m {area_text}",
+        }
+    except (TypeError, ValueError, OverflowError):
+        return unavailable
+
+
 def _timestamp_parts(value: Any) -> Dict[str, str]:
     """Return London-local date, time and combined timestamp strings."""
     unknown = {"date": "NOT AVAILABLE", "time": "NOT AVAILABLE", "datetime": "NOT AVAILABLE"}
@@ -171,6 +205,9 @@ class RobotVacuumPlugin(PluginBase):
             data["last_refresh_datetime"] = last_refresh["datetime"]
             data["total_cleaning_time"] = _text(data.get("total_cleaning_time"))
             data["total_cleaned_area_m2"] = data.get("total_cleaned_area_m2", "NOT AVAILABLE")
+            data.update(_total_cleaning_summaries(data))
+            data["plugin_version"] = "2.3.2"
+            data["release_date"] = "Tue, 29-Dec-2026"
             for key, value in schedule.items():
                 data.setdefault(key, value)
 
