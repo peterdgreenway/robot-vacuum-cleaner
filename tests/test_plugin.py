@@ -1,7 +1,7 @@
 """Basic unit tests for the FiestaBoard service-backed plugin."""
 from unittest.mock import patch
 
-from __init__ import RobotVacuumPlugin, _display_activity, _fit, _timestamp_parts
+from __init__ import RobotVacuumPlugin, _display_activity, _fit, _timestamp_parts, _total_cleaning_summaries
 
 
 def plugin():
@@ -161,3 +161,25 @@ def test_time_of_day_schedule_is_sent_to_service():
     assert config_call[2]["peak_interval_seconds"] == 600
     assert config_call[2]["default_interval_seconds"] == 3600
     assert result.available
+
+
+
+def test_total_cleaning_summary_formats_both_variants():
+    data = {
+        "total_cleaning_time_seconds": 56 * 3600 + 14 * 60,
+        "total_cleaned_area_m2": 2345.2,
+    }
+    assert _total_cleaning_summaries(data) == {
+        "total_cleaning_summary_hhmm": "56:14 2345m2",
+        "total_cleaning_summary_hm": "56h14m 2345m2",
+    }
+
+
+def test_total_cleaning_summary_handles_missing_or_invalid_data():
+    assert _total_cleaning_summaries({
+        "total_cleaning_time_seconds": 3600,
+        "total_cleaned_area_m2": None,
+    }) == {
+        "total_cleaning_summary_hhmm": "NOT AVAILABLE",
+        "total_cleaning_summary_hm": "NOT AVAILABLE",
+    }
